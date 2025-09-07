@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚡ Hexzo Ban Generator ⚡</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #00d4ff;
+      --accent-color: #00ff80;
+      --bg-dark: #0d1b2a;
+      --bg-card: rgba(16, 27, 60, 0.65);
+      --text-light: #e0e6ed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #0d1b2a, #0e1630, #0d1b2a, #0e1630);
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+      color: var(--text-light);
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+      cursor: pointer;
+      animation: headerGlow 4s infinite alternate;
+    }
+
+    @keyframes headerGlow {
+      0% { text-shadow: 0 0 8px var(--primary-color); }
+      100% { text-shadow: 0 0 16px var(--accent-color); }
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      transition: color 0.5s;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #cce6ff;
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 30px 24px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+      animation: slideUp 1s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #cce6ff;
+      border-left: 1px solid var(--accent-color);
+      padding-left: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: none;
+      border-bottom: 1px solid var(--accent-color);
+      background-color: rgba(27,42,79,0.3);
+      color: #fff;
+      border-radius: 6px 6px 0 0;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      background-color: rgba(35, 58, 102, 0.5);
+      box-shadow: 0 0 5px var(--primary-color);
+    }
+
+    button {
+      margin-top: 24px;
+      padding: 12px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary-color), #0088cc);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 8px var(--primary-color);
+    }
+
+    button:hover {
+      box-shadow: 0 0 15px var(--accent-color);
+      transform: scale(1.02);
+    }
+
+    button:active::after {
+      content: \"\";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 10%, transparent 10.01%);
+      background-repeat: no-repeat;
+      background-position: center;
+      animation: zap 0.6s ease-out;
+    }
+
+    @keyframes zap {
+      from { background-size: 0; }
+      to { background-size: 200%; }
+    }
+
+    .spinner {
+      border: 3px solid rgba(255,255,255,0.1);
+      border-top: 3px solid var(--primary-color);
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    pre {
+      margin-top: 20px;
+      background-color: rgba(8, 16, 36, 0.6);
+      padding: 14px;
+      border-radius: 10px;
+      border-left: 1px solid var(--accent-color);
+      box-shadow: inset 0 0 5px rgba(0, 212, 255, 0.3);
+      white-space: pre-wrap;
+      word-break: break-word;
+      transition: box-shadow 0.3s ease;
+      cursor: pointer;
+      animation: fadeResult 0.5s ease forwards;
+    }
+
+    pre:hover {
+      box-shadow: inset 0 0 8px rgba(0, 212, 255, 0.5);
+    }
+
+    @keyframes fadeResult {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.8rem; }
+      header p { font-size: 0.9rem; }
+      .card { padding: 20px 16px; }
+      button { font-size: 0.95rem; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <h1>⚡ ekzi Ban Generator ⚡</h1>
+    <p>🚀 Isi nomor/type/link untuk generate teks banned WhatsApp</p>
+  </header>
+  <main>
+    <div class="card">
+      <label for="nomer">Nomor WhatsApp:</label>
+      <input id="nomer" placeholder="contoh: 62xxx">
+
+      <label for="type">Type:</label>
+      <input id="type" placeholder="contoh: judi, porn, pembunuhan, narkoba">
+
+      <label for="link">Link:</label>
+      <input id="link" placeholder="contoh: https://example.com">
+
+      <button onclick="generateBan()">Generate</button>
+      <div id="spinner" class="spinner"></div>
+      <pre id="result" onclick="copyResult()">Isi Tolol</pre>
+    </div>
+  </main>
+
+  <script src="index.js"></script>
+  <style>
+    .pulsing {
+      animation: pulseResult 1.5s ease;
+    }
+    @keyframes pulseResult {
+      0% { box-shadow: inset 0 0 5px var(--primary-color); }
+      50% { box-shadow: inset 0 0 12px var(--accent-color); }
+      100% { box-shadow: inset 0 0 5px var(--primary-color); }
+    }
+  </style>
+</body>
+</html>
